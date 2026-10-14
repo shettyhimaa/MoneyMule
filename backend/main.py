@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 app = FastAPI(title="Money Mule Detection API")
 
@@ -32,3 +32,15 @@ def get_accounts():
             "risk_score": 67
         }
     ]
+@app.get("/accounts/{account_id}")
+def get_account(account_id: str):
+    accounts = get_accounts()
+
+    for account in accounts:
+        if account["account_id"] == account_id:
+            return account
+
+    raise HTTPException(
+        status_code=404,
+        detail="Account not found"
+    )
