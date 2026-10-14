@@ -72,4 +72,22 @@ def get_transactions():
     ]
 
     return transactions
-  
+
+@app.get("/accounts/{account_id}/transactions")
+def get_account_transactions(account_id: str):
+    transactions = get_transactions()
+
+    account_transactions = [
+        transaction
+        for transaction in transactions
+        if transaction["sender"] == account_id
+        or transaction["receiver"] == account_id
+    ]
+
+    if not account_transactions:
+        raise HTTPException(
+            status_code=404,
+            detail="No transactions found for this account"
+        )
+
+    return account_transactions
