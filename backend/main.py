@@ -91,3 +91,30 @@ def get_account_transactions(account_id: str):
         )
 
     return account_transactions
+
+@app.get("/accounts/{account_id}/risk")
+def get_account_risk(account_id: str):
+    accounts = get_accounts()
+
+    for account in accounts:
+        if account["account_id"] == account_id:
+            score = account["risk_score"]
+
+            if score >= 70:
+                category = "High Risk"
+            elif score >= 40:
+                category = "Medium Risk"
+            else:
+                category = "Low Risk"
+
+            return {
+                "account_id": account_id,
+                "risk_score": score,
+                "risk_category": category,
+                "message": "This score indicates a demo risk level, not proof of fraud."
+            }
+
+    raise HTTPException(
+        status_code=404,
+        detail="Account not found"
+    )
