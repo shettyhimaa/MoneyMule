@@ -44,3 +44,32 @@ def get_account(account_id: str):
         status_code=404,
         detail="Account not found"
     )
+
+@app.get("/transactions")
+def get_transactions():
+    transactions = [
+        {
+            "transaction_id": "TXN001",
+            "sender": "ACC001",
+            "receiver": "ACC002",
+            "amount": 25000,
+            "timestamp": "2026-10-10 10:30:00"
+        },
+        {
+            "transaction_id": "TXN002",
+            "sender": "ACC002",
+            "receiver": "ACC003",
+            "amount": 22000,
+            "timestamp": "2026-10-10 10:35:00"
+        },
+        {
+            "transaction_id": "TXN003",
+            "sender": "ACC003",
+            "receiver": "ACC001",
+            "amount": 5000,
+            "timestamp": "2026-10-10 11:00:00"
+        }
+    ]
+
+    return transactions
+  
