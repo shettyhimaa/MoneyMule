@@ -1,79 +1,98 @@
+
 import pandas as pd
+import os
 
-# Load the transaction dataset
+# ==========================================
+# 1. LOAD DATASETS
+# ==========================================
+
 transactions = pd.read_csv("data/raw/transactions.csv")
-
-# Calculate outgoing transaction count for each node
-outgoing_count = transactions.groupby("sourceNodeId").size()
-
-print("OUTGOING TRANSACTION COUNT")
-print(outgoing_count.head())
-
-# Calculate total amount sent by each node
-total_sent = transactions.groupby("sourceNodeId")["value"].sum()
-
-print("\nTOTAL AMOUNT SENT")
-print(total_sent.head())
-
-# Calculate number of unique receivers for each node
-unique_receivers = transactions.groupby("sourceNodeId")["targetNodeId"].nunique()
-
-print("\nUNIQUE RECEIVERS")
-print(unique_receivers.head())
-
-# Calculate incoming transaction count for each node
-incoming_count = transactions.groupby("targetNodeId").size()
-
-print("\nINCOMING TRANSACTION COUNT")
-print(incoming_count.head())
-
-# Calculate total amount received by each node
-total_received = transactions.groupby("targetNodeId")["value"].sum()
-
-print("\nTOTAL AMOUNT RECEIVED")
-print(total_received.head())
-
-# Calculate number of unique senders for each node
-unique_senders = transactions.groupby("targetNodeId")["sourceNodeId"].nunique()
-
-print("\nUNIQUE SENDERS")
-print(unique_senders.head())
-# Combine all features into one DataFrame
-features = pd.DataFrame({
-    "outgoing_count": outgoing_count,
-    "total_sent": total_sent,
-    "unique_receivers": unique_receivers,
-    "incoming_count": incoming_count,
-    "total_received": total_received,
-    "unique_senders": unique_senders
-})
-
-# Fill missing feature values with zero
-features = features.fillna(0)
-
-# Give the index a meaningful name
-features.index.name = "nodeid"
-
-# Display the combined features
-print("\nCOMBINED FEATURE TABLE:")
-print(features.head())
-
-# Display the shape of the feature table
-print("\nFEATURE TABLE SHAPE:")
-print(features.shape)
-# Load the node dataset
 nodes = pd.read_csv("data/raw/nodes.csv")
 
-print("\nNODE DATASET SHAPE:")
-print(nodes.shape)
+required_columns = ["sourceNodeId", "targetNodeId", "value"]
 
-print("\nFRAUD LABEL DISTRIBUTION:")
-print(nodes["isFraud"].value_counts())
+if not all(col in transactions.columns for col in required_columns):
+    raise ValueError("Transaction dataset is missing required columns.")
 
-print("\nFRAUD LABEL PROPORTIONS:")
-print(nodes["isFraud"].value_counts(normalize=True))
+transactions["value"] = pd.to_numeric(
+    transactions["value"], errors="coerce"
+).fillna(0)
 
-# Merge node information with engineered transaction features
+# ==========================================
+# 2. BASIC TRANSACTION FEATURES
+# ==========================================
+
+outgoing = transactions.groupby("sourceNodeId")
+incoming = transactions.groupby("targetNodeId")
+
+outgoing_count = outgoing.size()
+incoming_count = incoming.size()
+
+total_sent = outgoing["value"].sum()
+total_received = incoming["value"].sum()
+
+unique_receivers = outgoing["targetNodeId"].nunique()
+unique_senders = incoming["sourceNodeId"].nunique()
+
+avg_outgoing_amount = outgoing["value"].mean()
+avg_incoming_amount = incoming["value"].mean()
+
+max_outgoing_amount = outgoing["value"].max()
+max_incoming_amount = incoming["value"].max()
+
+# ==========================================
+# 3. COMBINE FEATURES
+# ==========================================
+
+features = pd.DataFrame(index=pd.Index(
+    set(transactions["sourceNodeId"]) |
+    set(transactions["targetNodeId"]),
+    name="nodeid"
+))
+
+features["outgoing_count"] = outgoing_count
+features["incoming_count"] = incoming_count
+features["total_sent"] = total_sent
+features["total_received"] = total_received
+features["unique_receivers"] = unique_receivers
+features["unique_senders"] = unique_senders
+features["avg_outgoing_amount"] = avg_outgoing_amount
+features["avg_incoming_amount"] = avg_incoming_amount
+features["max_outgoing_amount"] = max_outgoing_amount
+features["max_incoming_amount"] = max_incoming_amount
+
+features = features.fillna(0)
+
+# ==========================================
+# 4. ADD BEHAVIOURAL FEATURES
+# ==========================================
+
+features["total_transaction_count"] = (
+    features["outgoing_count"] + features["incoming_count"]
+)
+
+features["total_transaction_value"] = (
+    features["total_sent"] + features["total_received"]
+)
+
+features["net_flow"] = (
+    features["total_received"] - features["total_sent"]
+)
+
+features["pass_through_ratio"] = (
+    features["total_sent"] /
+    features["total_received"].replace(0, 1)
+)
+
+features["incoming_outgoing_count_ratio"] = (
+    features["incoming_count"] /
+    features["outgoing_count"].replace(0, 1)
+)
+
+# ==========================================
+# 5. MERGE WITH NODE LABELS
+# ==========================================
+
 dataset = nodes.merge(
     features,
     left_on="nodeid",
@@ -81,43 +100,43 @@ dataset = nodes.merge(
     how="left"
 )
 
-# Fill missing transaction features with zero
 feature_columns = [
     "outgoing_count",
-    "total_sent",
-    "unique_receivers",
     "incoming_count",
+    "total_sent",
     "total_received",
-    "unique_senders"
+    "unique_receivers",
+    "unique_senders",
+    "avg_outgoing_amount",
+    "avg_incoming_amount",
+    "max_outgoing_amount",
+    "max_incoming_amount",
+    "total_transaction_count",
+    "total_transaction_value",
+    "net_flow",
+    "pass_through_ratio",
+    "incoming_outgoing_count_ratio"
 ]
 
 dataset[feature_columns] = dataset[feature_columns].fillna(0)
 
-# Display the merged dataset
-print("\nMERGED DATASET:")
-print(dataset.head())
+# ==========================================
+# 6. DISPLAY AND SAVE
+# ==========================================
 
-print("\nMERGED DATASET SHAPE:")
-print(dataset.shape)
+print("\nENGINEERED FEATURES:")
+print(dataset[feature_columns].head())
 
-# Check whether any transaction features are missing
-print("\nMISSING FEATURE VALUES:")
-print(dataset[feature_columns].isnull().sum())
+print("\nTOTAL FEATURES:", len(feature_columns))
+print("\nDATASET SHAPE:", dataset.shape)
 
-# Count nodes with no recorded transactions
-no_transactions = (
-    (dataset["outgoing_count"] == 0) &
-    (dataset["incoming_count"] == 0)
-).sum()
+print("\nFRAUD LABEL DISTRIBUTION:")
+print(dataset["isFraud"].value_counts())
 
-print("\nNODES WITH NO RECORDED TRANSACTIONS:")
-print(no_transactions)
+os.makedirs("data/processed", exist_ok=True)
 
-# Save the engineered dataset
 output_path = "data/processed/account_features.csv"
-
 dataset.to_csv(output_path, index=False)
 
-print("\nPROCESSED DATASET SAVED!")
-print("File:", output_path)
-print("Final dataset shape:", dataset.shape)
+print("\nFEATURE ENGINEERING COMPLETED!")
+print("Saved to:", output_path)

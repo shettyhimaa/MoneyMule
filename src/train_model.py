@@ -26,11 +26,20 @@ dataset = pd.read_csv(
 
 feature_columns = [
     "outgoing_count",
-    "total_sent",
-    "unique_receivers",
     "incoming_count",
+    "total_sent",
     "total_received",
-    "unique_senders"
+    "unique_receivers",
+    "unique_senders",
+    "avg_outgoing_amount",
+    "avg_incoming_amount",
+    "max_outgoing_amount",
+    "max_incoming_amount",
+    "total_transaction_count",
+    "total_transaction_value",
+    "net_flow",
+    "pass_through_ratio",
+    "incoming_outgoing_count_ratio"
 ]
 
 X = dataset[feature_columns]
@@ -383,4 +392,50 @@ print(
     )
 )
 
+
+# ==========================================
+# 12. SAVE TRAINED MODELS AND THRESHOLDS
+# ==========================================
+
+# Create models folder if it does not exist
+os.makedirs("models", exist_ok=True)
+
+# Save Random Forest model and its threshold
+joblib.dump(
+    {
+        "model": rf_model,
+        "threshold": best_threshold,
+        "features": feature_columns
+    },
+    "models/random_forest_model.pkl"
+)
+
+# Save Logistic Regression model and its threshold
+joblib.dump(
+    {
+        "model": lr_model,
+        "threshold": best_lr_threshold,
+        "features": feature_columns
+    },
+    "models/logistic_regression_model.pkl"
+)
+
+print("\nMODELS SAVED SUCCESSFULLY!")
+
+print("Random Forest: models/random_forest_model.pkl")
+print("Logistic Regression: models/logistic_regression_model.pkl")
+
 print("\nPIPELINE COMPLETED SUCCESSFULLY!")
+
+
+import json
+
+threshold_data = {
+    "random_forest": best_threshold,
+    "logistic_regression": best_lr_threshold
+}
+
+with open("models/thresholds.json", "w") as file:
+    json.dump(threshold_data, file, indent=4)
+
+print("Prediction thresholds saved successfully!")
