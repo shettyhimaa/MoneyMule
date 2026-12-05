@@ -1,0 +1,28 @@
+{
+  "total_nodes": 20000,
+  "total_multigraph_edges": 118874,
+  "total_simple_directed_edges": 117341,
+  "two_cycles_detected": 305,
+  "three_cycles_detected": 550,
+  "accounts_in_raw_cycles": 1186,
+  "accounts_in_suspicious_cycles": 312,
+  "fan_in_hubs_total": 2257,
+  "suspicious_fan_in_accounts": 1448,
+  "fan_out_hubs_total": 2021,
+  "suspicious_fan_out_accounts": 1895,
+  "rapid_movement_accounts": 786,
+  "accounts_with_any_suspicious_pattern": 3109,
+  "thresholds": {
+    "fan_in_threshold": 10,
+    "fan_out_threshold": 10,
+    "pass_through_min": 0.7,
+    "rapid_gap_steps": 2,
+    "max_cycle_gap": 5
+  },
+  "label_alignment_diagnostic": {
+    "fraud_rate_overall": 0.0902,
+    "fraud_rate_when_suspicious_pattern": 0.2387,
+    "fraud_rate_when_suspicious_fan_in": 0.2617,
+    "fraud_rate_when_suspicious_fan_out": 0.1937
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "dataset": {
+    "total_accounts": 20000,
+    "train_accounts": 12000,
+    "validation_accounts": 4000,
+    "test_accounts": 4000,
+    "feature_count": 30,
+    "fraud_rate": 0.0902
+  },
+  "best_model": "xgboost",
+  "xgboost_available": true,
+  "models": {
+    "random_forest": {
+      "display_name": "Random Forest",
+      "threshold": 0.6,
+      "validation_metrics": {
+        "threshold": 0.6,
+        "precision": 0.9227272727272727,
+        "recall": 0.5623268698060941,
+        "f1_score": 0.6987951807228916,
+        "accuracy": 0.95625
+      },
+      "test_metrics": {
+        "threshold": 0.6,
+        "accuracy": 0.9635,
+        "precision": 0.9574,
+        "recall": 0.6233,
+        "f1_score": 0.755,
+        "roc_auc": 0.9075,
+        "pr_auc": 0.7765,
+        "confusion_matrix": [
+          [
+            3629,
+            10
+          ],
+          [
+            136,
+            225
+          ]
+        ]
+      }
+    },
+    "decision_tree": {
+      "display_name": "Decision Tree",
+      "threshold": 0.9,
+      "validation_metrics": {
+        "threshold": 0.9,
+        "precision": 0.8666666666666667,
+        "recall": 0.6121883656509696,
+        "f1_score": 0.7175324675324676,
+        "accuracy": 0.9565
+      },
+      "test_metrics": {
+        "threshold": 0.9,
+        "accuracy": 0.9595,
+        "precision": 0.8699,
+        "recall": 0.6482,
+        "f1_score": 0.7429,
+        "roc_auc": 0.8457,
+        "pr_auc": 0.7371,
+        "confusion_matrix": [
+          [
+            3604,
+            35
+          ],
+          [
+            127,
+            234
+          ]
+        ]
+      }
+    },
+    "xgboost": {
+      "display_name": "XGBoost",
+      "threshold": 0.7,
+      "validation_metrics": {
+        "threshold": 0.7,
+        "precision": 0.9914893617021276,
+        "recall": 0.6454293628808865,
+        "f1_score": 0.7818791946308725,
+        "accuracy": 0.9675
+      },
+      "test_metrics": {
+        "threshold": 0.7,
+        "accuracy": 0.9705,
+        "precision": 0.988,
+        "recall": 0.6814,
+        "f1_score": 0.8066,
+        "roc_auc": 0.905,
+        "pr_auc": 0.7891,
+        "confusion_matrix": [
+          [
+            3636,
+            3
+          ],
+          [
+            115,
+            246
+          ]
+        ]
+      }
+    }
+  },
+  "figures": [
+    "C:\\Users\\HIMA\\MoneyMule\\reports\\figures\\model_comparison_metrics.png",
+    "C:\\Users\\HIMA\\MoneyMule\\reports\\figures\\roc_curves.png",
+    "C:\\Users\\HIMA\\MoneyMule\\reports\\figures\\confusion_matrices.png",
+    "C:\\Users\\HIMA\\MoneyMule\\reports\\figures\\feature_importance.png"
+  ]
+}
