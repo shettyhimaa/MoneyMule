@@ -1,0 +1,7 @@
+{
+  "random_forest": 0.6,
+  "decision_tree": 0.9,
+  "xgboost": 0.7,
+  "best_model": 0.7,
+  "best_model_name": "xgboost"
+}

@@ -1,7 +1,7 @@
 from sqlalchemy.dialects.mysql import insert
 from sqlalchemy import select
 
-from backend.database import SessionLocal
+from backend.database import SessionLocal, Base, engine
 from backend.models import (
     Account,
     Transaction,
@@ -15,6 +15,10 @@ BATCH_SIZE = 1000
 
 
 def migrate_data():
+
+    print("\nCreating MySQL tables...")
+    Base.metadata.create_all(bind=engine)
+    print("MySQL tables created successfully!")
 
     store = get_data_store()
 
