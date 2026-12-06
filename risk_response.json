@@ -1,0 +1,117 @@
+{
+    "account_id":  "9996",
+    "risk_score":  96.21,
+    "risk_category":  "Critical Risk",
+    "investigation_status":  "Pending Review",
+    "behavioural_features":  {
+                                 "outgoing_count":  102.0,
+                                 "incoming_count":  124.0,
+                                 "total_sent":  34857.880000000005,
+                                 "total_received":  34747.52,
+                                 "unique_receivers":  102.0,
+                                 "unique_senders":  124.0,
+                                 "avg_outgoing_amount":  341.7439215686275,
+                                 "avg_incoming_amount":  280.22193548387094,
+                                 "max_outgoing_amount":  344.98,
+                                 "max_incoming_amount":  591.92,
+                                 "avg_transaction_amount":  307.9884955752213,
+                                 "transaction_amount_range":  577.8199999999999,
+                                 "amount_std":  106.1516732136394,
+                                 "active_time_span":  126.0,
+                                 "total_transaction_count":  226.0,
+                                 "total_transaction_value":  69605.4,
+                                 "net_flow":  -110.36000000000786,
+                                 "pass_through_ratio":  1.0031760540032788,
+                                 "incoming_outgoing_count_ratio":  1.2156862745098038,
+                                 "turnover_ratio":  0.9968340013793148,
+                                 "transaction_frequency":  1.7936507936507935,
+                                 "in_degree":  124.0,
+                                 "out_degree":  102.0,
+                                 "connected_accounts":  225.0,
+                                 "degree_centrality":  0.011301,
+                                 "temporal_cycle_count":  1.0,
+                                 "rapid_movement_count":  93.0,
+                                 "rapid_movement_ratio":  0.9118,
+                                 "suspicious_pattern_count":  4.0,
+                                 "min_inter_tx_gap":  0.0
+                             },
+    "ml_prediction":  {
+                          "model_used":  "best",
+                          "fraud_probability":  0.9992,
+                          "threshold":  0.7,
+                          "binary_prediction":  1,
+                          "ml_risk_status":  "Suspicious"
+                      },
+    "risk_components":  {
+                            "ml_probability_score":  99.92,
+                            "behavioural_velocity_score":  85.0,
+                            "graph_topology_score":  100.0
+                        },
+    "graph_indicators":  {
+                             "in_degree":  124,
+                             "out_degree":  102,
+                             "connected_accounts":  225,
+                             "degree_centrality":  0.011301,
+                             "temporal_cycle_count":  1,
+                             "rapid_movement_count":  93,
+                             "rapid_movement_ratio":  0.9118,
+                             "is_suspicious_fan_in":  true,
+                             "is_suspicious_fan_out":  true,
+                             "is_suspicious_cycle":  true,
+                             "is_rapid_mover":  true,
+                             "suspicious_pattern_count":  4,
+                             "graph_risk_score":  1.0
+                         },
+    "reasons":  [
+                    "Unusually high outgoing transaction activity (102 outgoing transfers to 102 unique recipients).",
+                    "Multiple incoming transfers from different accounts (124 unique senders across 124 incoming transactions).",
+                    "Dispersion of funds to multiple recipients (102 unique receivers; fan-out indicator).",
+                    "Rapid movement of received funds (93 short-gap forwards, 100.3% pass-through ratio).",
+                    "Participation in suspicious transaction cycles (1 temporal cycle(s) detected).",
+                    "High fund pass-through with minimal balance retention",
+                    "Rapid outgoing forwarding shortly after incoming transfers",
+                    "Back-to-back transaction burst within minimal time gap",
+                    "Suspicious fan-in aggregation hub (124 unique senders)",
+                    "Suspicious fan-out dispersion hub (102 unique receivers)",
+                    "Participation in temporal circular flow (1 cycle(s))"
+                ],
+    "important_contributing_features":  [
+                                            {
+                                                "feature":  "transaction_amount_range",
+                                                "label":  "transaction amount spread",
+                                                "value":  577.82,
+                                                "attribution":  5.885191,
+                                                "direction":  "increases_risk"
+                                            },
+                                            {
+                                                "feature":  "temporal_cycle_count",
+                                                "label":  "temporal circular transfer count",
+                                                "value":  1.0,
+                                                "attribution":  0.929082,
+                                                "direction":  "increases_risk"
+                                            },
+                                            {
+                                                "feature":  "max_incoming_amount",
+                                                "label":  "largest single incoming transfer",
+                                                "value":  591.92,
+                                                "attribution":  -0.593594,
+                                                "direction":  "reduces_risk"
+                                            },
+                                            {
+                                                "feature":  "total_transaction_count",
+                                                "label":  "total transaction activity",
+                                                "value":  226.0,
+                                                "attribution":  0.394576,
+                                                "direction":  "increases_risk"
+                                            },
+                                            {
+                                                "feature":  "incoming_count",
+                                                "label":  "incoming transaction count",
+                                                "value":  124.0,
+                                                "attribution":  0.314387,
+                                                "direction":  "increases_risk"
+                                            }
+                                        ],
+    "explanation_method":  "SHAP TreeExplainer",
+    "disclaimer":  "Risk score is an investigative prioritization indicator derived from ML, behavioural, and network signals, not proof of criminal activity."
+}

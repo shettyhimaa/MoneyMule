@@ -1,0 +1,30 @@
+{
+  "nodes": {
+    "initial_node_rows": 20000,
+    "missing_node_rows_dropped": 0,
+    "invalid_label_rows_dropped": 0,
+    "duplicate_node_rows_removed": 0,
+    "clean_node_rows": 20000,
+    "fraud_count": 1804,
+    "non_fraud_count": 18196
+  },
+  "transactions": {
+    "initial_transaction_rows": 120558,
+    "missing_transaction_rows_dropped": 0,
+    "invalid_amount_or_time_dropped": 0,
+    "unmatched_account_txns_dropped": 0,
+    "duplicate_transactions_removed": 1684,
+    "self_loop_transactions": 15,
+    "clean_transaction_rows": 118874,
+    "unique_source_nodes": 19980,
+    "unique_target_nodes": 19807,
+    "min_time_step": 1,
+    "max_time_step": 149
+  },
+  "isolated_accounts_without_transactions": 20,
+  "excluded_leakage_columns": [
+    "nodeid",
+    "isFraud",
+    "fraudStep"
+  ]
+}

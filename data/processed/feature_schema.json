@@ -1,0 +1,100 @@
+{
+  "feature_count": 30,
+  "feature_columns": [
+    "outgoing_count",
+    "incoming_count",
+    "total_transaction_count",
+    "total_sent",
+    "total_received",
+    "total_transaction_value",
+    "avg_outgoing_amount",
+    "avg_incoming_amount",
+    "avg_transaction_amount",
+    "max_outgoing_amount",
+    "max_incoming_amount",
+    "transaction_amount_range",
+    "transaction_frequency",
+    "unique_receivers",
+    "unique_senders",
+    "incoming_outgoing_count_ratio",
+    "pass_through_ratio",
+    "net_flow",
+    "turnover_ratio",
+    "active_time_span",
+    "min_inter_tx_gap",
+    "rapid_movement_count",
+    "rapid_movement_ratio",
+    "amount_std",
+    "in_degree",
+    "out_degree",
+    "connected_accounts",
+    "degree_centrality",
+    "temporal_cycle_count",
+    "suspicious_pattern_count"
+  ],
+  "target_column": "isFraud",
+  "id_column": "nodeid",
+  "excluded_leakage_columns": [
+    "fraudStep",
+    "init_balance"
+  ],
+  "row_count": 20000,
+  "preprocessing_summary": {
+    "nodes": {
+      "initial_node_rows": 20000,
+      "missing_node_rows_dropped": 0,
+      "invalid_label_rows_dropped": 0,
+      "duplicate_node_rows_removed": 0,
+      "clean_node_rows": 20000,
+      "fraud_count": 1804,
+      "non_fraud_count": 18196
+    },
+    "transactions": {
+      "initial_transaction_rows": 120558,
+      "missing_transaction_rows_dropped": 0,
+      "invalid_amount_or_time_dropped": 0,
+      "unmatched_account_txns_dropped": 0,
+      "duplicate_transactions_removed": 1684,
+      "self_loop_transactions": 15,
+      "clean_transaction_rows": 118874,
+      "unique_source_nodes": 19980,
+      "unique_target_nodes": 19807,
+      "min_time_step": 1,
+      "max_time_step": 149
+    },
+    "isolated_accounts_without_transactions": 20,
+    "excluded_leakage_columns": [
+      "nodeid",
+      "isFraud",
+      "fraudStep"
+    ]
+  },
+  "graph_summary": {
+    "total_nodes": 20000,
+    "total_multigraph_edges": 118874,
+    "total_simple_directed_edges": 117341,
+    "two_cycles_detected": 305,
+    "three_cycles_detected": 550,
+    "accounts_in_raw_cycles": 1186,
+    "accounts_in_suspicious_cycles": 312,
+    "fan_in_hubs_total": 2257,
+    "suspicious_fan_in_accounts": 1448,
+    "fan_out_hubs_total": 2021,
+    "suspicious_fan_out_accounts": 1895,
+    "rapid_movement_accounts": 786,
+    "accounts_with_any_suspicious_pattern": 3109,
+    "thresholds": {
+      "fan_in_threshold": 10,
+      "fan_out_threshold": 10,
+      "pass_through_min": 0.7,
+      "rapid_gap_steps": 2,
+      "max_cycle_gap": 5
+    },
+    "label_alignment_diagnostic": {
+      "fraud_rate_overall": 0.0902,
+      "fraud_rate_when_suspicious_pattern": 0.2387,
+      "fraud_rate_when_suspicious_fan_in": 0.2617,
+      "fraud_rate_when_suspicious_fan_out": 0.1937
+    }
+  }
+}

@@ -1,0 +1,788 @@
+[
+  {
+    "account_id": "9996",
+    "data_source": "processed_dataset",
+    "ml_prediction": {
+      "model_used": "best",
+      "fraud_probability": 0.9992,
+      "threshold": 0.7,
+      "binary_prediction": 1,
+      "ml_risk_status": "Suspicious"
+    },
+    "risk_assessment": {
+      "final_risk_score": 96.21,
+      "risk_category": "Critical Risk",
+      "investigation_status": "Pending Review",
+      "weights": {
+        "ml_probability": 0.5,
+        "behavioural_velocity": 0.25,
+        "graph_topology": 0.25
+      },
+      "components": {
+        "ml_probability_score": 99.92,
+        "behavioural_velocity_score": 85.0,
+        "graph_topology_score": 100.0
+      },
+      "disclaimer": "Risk score is an investigative prioritization indicator derived from ML, behavioural, and network signals, not proof of criminal activity."
+    },
+    "graph_indicators": {
+      "in_degree": 124,
+      "out_degree": 102,
+      "connected_accounts": 225,
+      "degree_centrality": 0.011301,
+      "temporal_cycle_count": 1,
+      "rapid_movement_count": 93,
+      "rapid_movement_ratio": 0.9118,
+      "is_suspicious_fan_in": true,
+      "is_suspicious_fan_out": true,
+      "is_suspicious_cycle": true,
+      "is_rapid_mover": true,
+      "suspicious_pattern_count": 4,
+      "graph_risk_score": 1.0
+    },
+    "explanation": {
+      "explanation_method": "SHAP TreeExplainer",
+      "important_contributing_features": [
+        {
+          "feature": "transaction_amount_range",
+          "label": "transaction amount spread",
+          "value": 577.82,
+          "attribution": 5.885191,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "temporal_cycle_count",
+          "label": "temporal circular transfer count",
+          "value": 1.0,
+          "attribution": 0.929082,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "max_incoming_amount",
+          "label": "largest single incoming transfer",
+          "value": 591.92,
+          "attribution": -0.593594,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "total_transaction_count",
+          "label": "total transaction activity",
+          "value": 226.0,
+          "attribution": 0.394576,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "incoming_count",
+          "label": "incoming transaction count",
+          "value": 124.0,
+          "attribution": 0.314387,
+          "direction": "increases_risk"
+        }
+      ],
+      "suspicious_transaction_indicators": [
+        "High fund pass-through with minimal balance retention",
+        "Rapid outgoing forwarding shortly after incoming transfers",
+        "Back-to-back transaction burst within minimal time gap"
+      ],
+      "graph_indicators": [
+        "Suspicious fan-in aggregation hub (124 unique senders)",
+        "Suspicious fan-out dispersion hub (102 unique receivers)",
+        "Participation in temporal circular flow (1 cycle(s))"
+      ],
+      "human_readable_explanations": [
+        "Unusually high outgoing transaction activity (102 outgoing transfers to 102 unique recipients).",
+        "Multiple incoming transfers from different accounts (124 unique senders across 124 incoming transactions).",
+        "Dispersion of funds to multiple recipients (102 unique receivers; fan-out indicator).",
+        "Rapid movement of received funds (93 short-gap forwards, 100.3% pass-through ratio).",
+        "Participation in suspicious transaction cycles (1 temporal cycle(s) detected).",
+        "High fund pass-through with minimal balance retention",
+        "Rapid outgoing forwarding shortly after incoming transfers",
+        "Back-to-back transaction burst within minimal time gap",
+        "Suspicious fan-in aggregation hub (124 unique senders)",
+        "Suspicious fan-out dispersion hub (102 unique receivers)",
+        "Participation in temporal circular flow (1 cycle(s))"
+      ]
+    }
+  },
+  {
+    "account_id": "9981",
+    "data_source": "processed_dataset",
+    "ml_prediction": {
+      "model_used": "best",
+      "fraud_probability": 0.9992,
+      "threshold": 0.7,
+      "binary_prediction": 1,
+      "ml_risk_status": "Suspicious"
+    },
+    "risk_assessment": {
+      "final_risk_score": 96.21,
+      "risk_category": "Critical Risk",
+      "investigation_status": "Pending Review",
+      "weights": {
+        "ml_probability": 0.5,
+        "behavioural_velocity": 0.25,
+        "graph_topology": 0.25
+      },
+      "components": {
+        "ml_probability_score": 99.92,
+        "behavioural_velocity_score": 85.0,
+        "graph_topology_score": 100.0
+      },
+      "disclaimer": "Risk score is an investigative prioritization indicator derived from ML, behavioural, and network signals, not proof of criminal activity."
+    },
+    "graph_indicators": {
+      "in_degree": 67,
+      "out_degree": 101,
+      "connected_accounts": 166,
+      "degree_centrality": 0.0084,
+      "temporal_cycle_count": 0,
+      "rapid_movement_count": 71,
+      "rapid_movement_ratio": 0.703,
+      "is_suspicious_fan_in": true,
+      "is_suspicious_fan_out": true,
+      "is_suspicious_cycle": true,
+      "is_rapid_mover": true,
+      "suspicious_pattern_count": 4,
+      "graph_risk_score": 1.0
+    },
+    "explanation": {
+      "explanation_method": "SHAP TreeExplainer",
+      "important_contributing_features": [
+        {
+          "feature": "transaction_amount_range",
+          "label": "transaction amount spread",
+          "value": 528.24,
+          "attribution": 6.610933,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "max_incoming_amount",
+          "label": "largest single incoming transfer",
+          "value": 542.66,
+          "attribution": -0.576009,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "total_transaction_count",
+          "label": "total transaction activity",
+          "value": 169.0,
+          "attribution": 0.347304,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "avg_incoming_amount",
+          "label": "average incoming transfer size",
+          "value": 261.8547,
+          "attribution": 0.220205,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "connected_accounts",
+          "label": "total connected counterparty accounts",
+          "value": 166.0,
+          "attribution": -0.210765,
+          "direction": "reduces_risk"
+        }
+      ],
+      "suspicious_transaction_indicators": [
+        "High fund pass-through with minimal balance retention",
+        "Rapid outgoing forwarding shortly after incoming transfers",
+        "Back-to-back transaction burst within minimal time gap"
+      ],
+      "graph_indicators": [
+        "Suspicious fan-in aggregation hub (67 unique senders)",
+        "Suspicious fan-out dispersion hub (101 unique receivers)",
+        "Participation in temporal circular flow (0 cycle(s))"
+      ],
+      "human_readable_explanations": [
+        "Unusually high outgoing transaction activity (101 outgoing transfers to 101 unique recipients).",
+        "Multiple incoming transfers from different accounts (67 unique senders across 68 incoming transactions).",
+        "Dispersion of funds to multiple recipients (101 unique receivers; fan-out indicator).",
+        "Rapid movement of received funds (71 short-gap forwards, 130.7% pass-through ratio).",
+        "Participation in suspicious transaction cycles (0 temporal cycle(s) detected).",
+        "High fund pass-through with minimal balance retention",
+        "Rapid outgoing forwarding shortly after incoming transfers",
+        "Back-to-back transaction burst within minimal time gap",
+        "Suspicious fan-in aggregation hub (67 unique senders)",
+        "Suspicious fan-out dispersion hub (101 unique receivers)",
+        "Participation in temporal circular flow (0 cycle(s))"
+      ]
+    }
+  },
+  {
+    "account_id": "19986",
+    "data_source": "processed_dataset",
+    "ml_prediction": {
+      "model_used": "best",
+      "fraud_probability": 0.9992,
+      "threshold": 0.7,
+      "binary_prediction": 1,
+      "ml_risk_status": "Suspicious"
+    },
+    "risk_assessment": {
+      "final_risk_score": 96.21,
+      "risk_category": "Critical Risk",
+      "investigation_status": "Pending Review",
+      "weights": {
+        "ml_probability": 0.5,
+        "behavioural_velocity": 0.25,
+        "graph_topology": 0.25
+      },
+      "components": {
+        "ml_probability_score": 99.92,
+        "behavioural_velocity_score": 85.0,
+        "graph_topology_score": 100.0
+      },
+      "disclaimer": "Risk score is an investigative prioritization indicator derived from ML, behavioural, and network signals, not proof of criminal activity."
+    },
+    "graph_indicators": {
+      "in_degree": 94,
+      "out_degree": 100,
+      "connected_accounts": 194,
+      "degree_centrality": 0.0097,
+      "temporal_cycle_count": 0,
+      "rapid_movement_count": 62,
+      "rapid_movement_ratio": 0.62,
+      "is_suspicious_fan_in": true,
+      "is_suspicious_fan_out": true,
+      "is_suspicious_cycle": true,
+      "is_rapid_mover": true,
+      "suspicious_pattern_count": 4,
+      "graph_risk_score": 1.0
+    },
+    "explanation": {
+      "explanation_method": "SHAP TreeExplainer",
+      "important_contributing_features": [
+        {
+          "feature": "transaction_amount_range",
+          "label": "transaction amount spread",
+          "value": 591.56,
+          "attribution": 6.444312,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "max_incoming_amount",
+          "label": "largest single incoming transfer",
+          "value": 595.14,
+          "attribution": -0.674519,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "total_transaction_count",
+          "label": "total transaction activity",
+          "value": 197.0,
+          "attribution": 0.39403,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "total_sent",
+          "label": "total outgoing amount",
+          "value": 34063.0,
+          "attribution": 0.291887,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "incoming_count",
+          "label": "incoming transaction count",
+          "value": 97.0,
+          "attribution": 0.266137,
+          "direction": "increases_risk"
+        }
+      ],
+      "suspicious_transaction_indicators": [
+        "High fund pass-through with minimal balance retention",
+        "Rapid outgoing forwarding shortly after incoming transfers",
+        "Back-to-back transaction burst within minimal time gap"
+      ],
+      "graph_indicators": [
+        "Suspicious fan-in aggregation hub (94 unique senders)",
+        "Suspicious fan-out dispersion hub (100 unique receivers)",
+        "Participation in temporal circular flow (0 cycle(s))"
+      ],
+      "human_readable_explanations": [
+        "Unusually high outgoing transaction activity (100 outgoing transfers to 100 unique recipients).",
+        "Multiple incoming transfers from different accounts (94 unique senders across 97 incoming transactions).",
+        "Dispersion of funds to multiple recipients (100 unique receivers; fan-out indicator).",
+        "Rapid movement of received funds (62 short-gap forwards, 122.7% pass-through ratio).",
+        "Participation in suspicious transaction cycles (0 temporal cycle(s) detected).",
+        "High fund pass-through with minimal balance retention",
+        "Rapid outgoing forwarding shortly after incoming transfers",
+        "Back-to-back transaction burst within minimal time gap",
+        "Suspicious fan-in aggregation hub (94 unique senders)",
+        "Suspicious fan-out dispersion hub (100 unique receivers)",
+        "Participation in temporal circular flow (0 cycle(s))"
+      ]
+    }
+  },
+  {
+    "account_id": "19992",
+    "data_source": "processed_dataset",
+    "ml_prediction": {
+      "model_used": "best",
+      "fraud_probability": 0.9989,
+      "threshold": 0.7,
+      "binary_prediction": 1,
+      "ml_risk_status": "Suspicious"
+    },
+    "risk_assessment": {
+      "final_risk_score": 96.19,
+      "risk_category": "Critical Risk",
+      "investigation_status": "Pending Review",
+      "weights": {
+        "ml_probability": 0.5,
+        "behavioural_velocity": 0.25,
+        "graph_topology": 0.25
+      },
+      "components": {
+        "ml_probability_score": 99.89,
+        "behavioural_velocity_score": 85.0,
+        "graph_topology_score": 100.0
+      },
+      "disclaimer": "Risk score is an investigative prioritization indicator derived from ML, behavioural, and network signals, not proof of criminal activity."
+    },
+    "graph_indicators": {
+      "in_degree": 106,
+      "out_degree": 100,
+      "connected_accounts": 203,
+      "degree_centrality": 0.010301,
+      "temporal_cycle_count": 0,
+      "rapid_movement_count": 87,
+      "rapid_movement_ratio": 0.87,
+      "is_suspicious_fan_in": true,
+      "is_suspicious_fan_out": true,
+      "is_suspicious_cycle": true,
+      "is_rapid_mover": true,
+      "suspicious_pattern_count": 4,
+      "graph_risk_score": 1.0
+    },
+    "explanation": {
+      "explanation_method": "SHAP TreeExplainer",
+      "important_contributing_features": [
+        {
+          "feature": "transaction_amount_range",
+          "label": "transaction amount spread",
+          "value": 574.38,
+          "attribution": 6.439341,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "max_incoming_amount",
+          "label": "largest single incoming transfer",
+          "value": 589.65,
+          "attribution": -0.718399,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "total_transaction_count",
+          "label": "total transaction activity",
+          "value": 206.0,
+          "attribution": 0.389931,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "max_outgoing_amount",
+          "label": "largest single outgoing transfer",
+          "value": 375.7,
+          "attribution": 0.352011,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "avg_transaction_amount",
+          "label": "average transaction size",
+          "value": 332.9396,
+          "attribution": -0.302251,
+          "direction": "reduces_risk"
+        }
+      ],
+      "suspicious_transaction_indicators": [
+        "High fund pass-through with minimal balance retention",
+        "Rapid outgoing forwarding shortly after incoming transfers",
+        "Back-to-back transaction burst within minimal time gap"
+      ],
+      "graph_indicators": [
+        "Suspicious fan-in aggregation hub (106 unique senders)",
+        "Suspicious fan-out dispersion hub (100 unique receivers)",
+        "Participation in temporal circular flow (0 cycle(s))"
+      ],
+      "human_readable_explanations": [
+        "Unusually high outgoing transaction activity (100 outgoing transfers to 100 unique recipients).",
+        "Multiple incoming transfers from different accounts (106 unique senders across 106 incoming transactions).",
+        "Dispersion of funds to multiple recipients (100 unique receivers; fan-out indicator).",
+        "Rapid movement of received funds (87 short-gap forwards, 121.1% pass-through ratio).",
+        "Participation in suspicious transaction cycles (0 temporal cycle(s) detected).",
+        "High fund pass-through with minimal balance retention",
+        "Rapid outgoing forwarding shortly after incoming transfers",
+        "Back-to-back transaction burst within minimal time gap",
+        "Suspicious fan-in aggregation hub (106 unique senders)",
+        "Suspicious fan-out dispersion hub (100 unique receivers)",
+        "Participation in temporal circular flow (0 cycle(s))"
+      ]
+    }
+  },
+  {
+    "account_id": "19998",
+    "data_source": "processed_dataset",
+    "ml_prediction": {
+      "model_used": "best",
+      "fraud_probability": 0.999,
+      "threshold": 0.7,
+      "binary_prediction": 1,
+      "ml_risk_status": "Suspicious"
+    },
+    "risk_assessment": {
+      "final_risk_score": 96.2,
+      "risk_category": "Critical Risk",
+      "investigation_status": "Pending Review",
+      "weights": {
+        "ml_probability": 0.5,
+        "behavioural_velocity": 0.25,
+        "graph_topology": 0.25
+      },
+      "components": {
+        "ml_probability_score": 99.9,
+        "behavioural_velocity_score": 85.0,
+        "graph_topology_score": 100.0
+      },
+      "disclaimer": "Risk score is an investigative prioritization indicator derived from ML, behavioural, and network signals, not proof of criminal activity."
+    },
+    "graph_indicators": {
+      "in_degree": 152,
+      "out_degree": 201,
+      "connected_accounts": 351,
+      "degree_centrality": 0.017651,
+      "temporal_cycle_count": 0,
+      "rapid_movement_count": 189,
+      "rapid_movement_ratio": 0.9403,
+      "is_suspicious_fan_in": true,
+      "is_suspicious_fan_out": true,
+      "is_suspicious_cycle": true,
+      "is_rapid_mover": true,
+      "suspicious_pattern_count": 4,
+      "graph_risk_score": 1.0
+    },
+    "explanation": {
+      "explanation_method": "SHAP TreeExplainer",
+      "important_contributing_features": [
+        {
+          "feature": "transaction_amount_range",
+          "label": "transaction amount spread",
+          "value": 595.23,
+          "attribution": 6.420273,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "max_incoming_amount",
+          "label": "largest single incoming transfer",
+          "value": 597.78,
+          "attribution": -0.732542,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "total_transaction_count",
+          "label": "total transaction activity",
+          "value": 360.0,
+          "attribution": 0.410745,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "transaction_frequency",
+          "label": "transaction frequency per active time step",
+          "value": 3.3028,
+          "attribution": 0.30051,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "total_sent",
+          "label": "total outgoing amount",
+          "value": 52375.68,
+          "attribution": 0.238082,
+          "direction": "increases_risk"
+        }
+      ],
+      "suspicious_transaction_indicators": [
+        "High fund pass-through with minimal balance retention",
+        "Rapid outgoing forwarding shortly after incoming transfers",
+        "Back-to-back transaction burst within minimal time gap"
+      ],
+      "graph_indicators": [
+        "Suspicious fan-in aggregation hub (152 unique senders)",
+        "Suspicious fan-out dispersion hub (201 unique receivers)",
+        "Participation in temporal circular flow (0 cycle(s))"
+      ],
+      "human_readable_explanations": [
+        "Unusually high outgoing transaction activity (201 outgoing transfers to 201 unique recipients).",
+        "Multiple incoming transfers from different accounts (152 unique senders across 159 incoming transactions).",
+        "Dispersion of funds to multiple recipients (201 unique receivers; fan-out indicator).",
+        "Rapid movement of received funds (189 short-gap forwards, 115.3% pass-through ratio).",
+        "Participation in suspicious transaction cycles (0 temporal cycle(s) detected).",
+        "High fund pass-through with minimal balance retention",
+        "Rapid outgoing forwarding shortly after incoming transfers",
+        "Back-to-back transaction burst within minimal time gap",
+        "Suspicious fan-in aggregation hub (152 unique senders)",
+        "Suspicious fan-out dispersion hub (201 unique receivers)",
+        "Participation in temporal circular flow (0 cycle(s))"
+      ]
+    }
+  },
+  {
+    "account_id": "32",
+    "data_source": "processed_dataset",
+    "ml_prediction": {
+      "model_used": "best",
+      "fraud_probability": 0.0013,
+      "threshold": 0.7,
+      "binary_prediction": 0,
+      "ml_risk_status": "Low Risk"
+    },
+    "risk_assessment": {
+      "final_risk_score": 0.08,
+      "risk_category": "Low Risk",
+      "investigation_status": "Pending Review",
+      "weights": {
+        "ml_probability": 0.5,
+        "behavioural_velocity": 0.25,
+        "graph_topology": 0.25
+      },
+      "components": {
+        "ml_probability_score": 0.13,
+        "behavioural_velocity_score": 0.0,
+        "graph_topology_score": 0.05
+      },
+      "disclaimer": "Risk score is an investigative prioritization indicator derived from ML, behavioural, and network signals, not proof of criminal activity."
+    },
+    "graph_indicators": {
+      "in_degree": 1,
+      "out_degree": 1,
+      "connected_accounts": 2,
+      "degree_centrality": 0.0001,
+      "temporal_cycle_count": 0,
+      "rapid_movement_count": 0,
+      "rapid_movement_ratio": 0.0,
+      "is_suspicious_fan_in": false,
+      "is_suspicious_fan_out": false,
+      "is_suspicious_cycle": false,
+      "is_rapid_mover": false,
+      "suspicious_pattern_count": 0,
+      "graph_risk_score": 0.0008
+    },
+    "explanation": {
+      "explanation_method": "SHAP TreeExplainer",
+      "important_contributing_features": [
+        {
+          "feature": "max_incoming_amount",
+          "label": "largest single incoming transfer",
+          "value": 582.9,
+          "attribution": -1.274436,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "total_transaction_count",
+          "label": "total transaction activity",
+          "value": 2.0,
+          "attribution": -1.253419,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "active_time_span",
+          "label": "active time span",
+          "value": 40.0,
+          "attribution": -1.032061,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "max_outgoing_amount",
+          "label": "largest single outgoing transfer",
+          "value": 126.05,
+          "attribution": -0.800245,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "avg_transaction_amount",
+          "label": "average transaction size",
+          "value": 354.475,
+          "attribution": -0.715215,
+          "direction": "reduces_risk"
+        }
+      ],
+      "suspicious_transaction_indicators": [],
+      "graph_indicators": [],
+      "human_readable_explanations": [
+        "Account activity (1 incoming, 1 outgoing transfers) remains within typical behavioural bounds."
+      ]
+    }
+  },
+  {
+    "account_id": "75",
+    "data_source": "processed_dataset",
+    "ml_prediction": {
+      "model_used": "best",
+      "fraud_probability": 0.0018,
+      "threshold": 0.7,
+      "binary_prediction": 0,
+      "ml_risk_status": "Low Risk"
+    },
+    "risk_assessment": {
+      "final_risk_score": 0.1,
+      "risk_category": "Low Risk",
+      "investigation_status": "Pending Review",
+      "weights": {
+        "ml_probability": 0.5,
+        "behavioural_velocity": 0.25,
+        "graph_topology": 0.25
+      },
+      "components": {
+        "ml_probability_score": 0.18,
+        "behavioural_velocity_score": 0.0,
+        "graph_topology_score": 0.05
+      },
+      "disclaimer": "Risk score is an investigative prioritization indicator derived from ML, behavioural, and network signals, not proof of criminal activity."
+    },
+    "graph_indicators": {
+      "in_degree": 1,
+      "out_degree": 1,
+      "connected_accounts": 2,
+      "degree_centrality": 0.0001,
+      "temporal_cycle_count": 0,
+      "rapid_movement_count": 0,
+      "rapid_movement_ratio": 0.0,
+      "is_suspicious_fan_in": false,
+      "is_suspicious_fan_out": false,
+      "is_suspicious_cycle": false,
+      "is_rapid_mover": false,
+      "suspicious_pattern_count": 0,
+      "graph_risk_score": 0.0008
+    },
+    "explanation": {
+      "explanation_method": "SHAP TreeExplainer",
+      "important_contributing_features": [
+        {
+          "feature": "max_incoming_amount",
+          "label": "largest single incoming transfer",
+          "value": 566.35,
+          "attribution": -1.445153,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "total_transaction_count",
+          "label": "total transaction activity",
+          "value": 2.0,
+          "attribution": -1.291566,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "active_time_span",
+          "label": "active time span",
+          "value": 38.0,
+          "attribution": -1.001403,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "max_outgoing_amount",
+          "label": "largest single outgoing transfer",
+          "value": 108.98,
+          "attribution": -0.868762,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "connected_accounts",
+          "label": "total connected counterparty accounts",
+          "value": 2.0,
+          "attribution": 0.582519,
+          "direction": "increases_risk"
+        }
+      ],
+      "suspicious_transaction_indicators": [],
+      "graph_indicators": [],
+      "human_readable_explanations": [
+        "Account activity (1 incoming, 1 outgoing transfers) remains within typical behavioural bounds."
+      ]
+    }
+  },
+  {
+    "account_id": "10895",
+    "data_source": "processed_dataset",
+    "ml_prediction": {
+      "model_used": "best",
+      "fraud_probability": 0.0019,
+      "threshold": 0.7,
+      "binary_prediction": 0,
+      "ml_risk_status": "Low Risk"
+    },
+    "risk_assessment": {
+      "final_risk_score": 0.11,
+      "risk_category": "Low Risk",
+      "investigation_status": "Pending Review",
+      "weights": {
+        "ml_probability": 0.5,
+        "behavioural_velocity": 0.25,
+        "graph_topology": 0.25
+      },
+      "components": {
+        "ml_probability_score": 0.19,
+        "behavioural_velocity_score": 0.0,
+        "graph_topology_score": 0.08
+      },
+      "disclaimer": "Risk score is an investigative prioritization indicator derived from ML, behavioural, and network signals, not proof of criminal activity."
+    },
+    "graph_indicators": {
+      "in_degree": 0,
+      "out_degree": 3,
+      "connected_accounts": 3,
+      "degree_centrality": 0.00015,
+      "temporal_cycle_count": 0,
+      "rapid_movement_count": 0,
+      "rapid_movement_ratio": 0.0,
+      "is_suspicious_fan_in": false,
+      "is_suspicious_fan_out": false,
+      "is_suspicious_cycle": false,
+      "is_rapid_mover": false,
+      "suspicious_pattern_count": 0,
+      "graph_risk_score": 0.0011
+    },
+    "explanation": {
+      "explanation_method": "SHAP TreeExplainer",
+      "important_contributing_features": [
+        {
+          "feature": "transaction_amount_range",
+          "label": "transaction amount spread",
+          "value": 0.0,
+          "attribution": -1.726665,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "total_transaction_count",
+          "label": "total transaction activity",
+          "value": 3.0,
+          "attribution": -1.352045,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "avg_transaction_amount",
+          "label": "average transaction size",
+          "value": 431.35,
+          "attribution": -1.009443,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "active_time_span",
+          "label": "active time span",
+          "value": 23.0,
+          "attribution": -0.760326,
+          "direction": "reduces_risk"
+        },
+        {
+          "feature": "amount_std",
+          "label": "transaction amount variability",
+          "value": 0.0,
+          "attribution": -0.652465,
+          "direction": "reduces_risk"
+        }
+      ],
+      "suspicious_transaction_indicators": [],
+      "graph_indicators": [],
+      "human_readable_explanations": [
+        "Account activity (0 incoming, 3 outgoing transfers) remains within typical behavioural bounds."
+      ]
+    }
+  }
+]
