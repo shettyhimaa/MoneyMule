@@ -24,6 +24,18 @@ const navItems = [
   { name: "Investigation History", icon: "◷" },
 ];
 
+// API responses are checked at runtime because a malformed row must not crash
+// account filtering, network cards, or investigation history.
+function isAccountRecord(account: unknown): account is AccountRecord {
+  if (!account || typeof account !== "object") return false;
+  const record = account as Partial<AccountRecord>;
+  return record.account_id != null && record.name != null;
+}
+
+function validAccountList(data: unknown): AccountRecord[] {
+  return Array.isArray(data) ? data.filter(isAccountRecord) : [];
+}
+
 function money(amount: number) {
   return "₹" + amount.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
@@ -58,8 +70,8 @@ export default function Home() {
         fetchDashboardStats(),
         fetchGraphSummary(),
       ]);
-      setAccounts(accountsData);
-      setReviewedAccounts(reviewedData);
+      setAccounts(validAccountList(accountsData));
+      setReviewedAccounts(validAccountList(reviewedData));
       setStats(statsData);
       setGraphSummary(graphData);
       setApiError(null);
@@ -90,8 +102,8 @@ export default function Home() {
     ])
       .then(([accountsData, reviewedData, statsData, graphData]) => {
         if (!active) return;
-        setAccounts(accountsData);
-        setReviewedAccounts(reviewedData);
+        setAccounts(validAccountList(accountsData));
+        setReviewedAccounts(validAccountList(reviewedData));
         setStats(statsData);
         setGraphSummary(graphData);
         setApiError(null);
@@ -124,7 +136,7 @@ export default function Home() {
       const updatedAcc = updated.account;
 
       setAccounts((current) =>
-        current.map((account) =>
+        validAccountList(current).map((account) =>
           account.account_id === id ? updatedAcc : account
         )
       );
@@ -132,7 +144,7 @@ export default function Home() {
       setReviewedAccounts((current) => {
         const isReviewed =
           status === "Confirmed Suspicious" || status === "Cleared";
-        const without = current.filter((a) => a.account_id !== id);
+        const without = validAccountList(current).filter((a) => a.account_id !== id);
         return isReviewed ? [updatedAcc, ...without] : without;
       });
 
@@ -158,16 +170,19 @@ export default function Home() {
   const filteredAccounts = useMemo(() => {
     const sourceList =
       activeNav === "Investigation History" ? reviewedAccounts : accounts;
-    return sourceList.filter((account) => {
+    return validAccountList(sourceList).filter((account) => {
+      const accountId = String(account.account_id).toLowerCase();
+      const accountName = String(account.name).toLowerCase();
+      const searchTerm = search.toLowerCase();
+
       const matchesSearch =
-        account.account_id.toLowerCase().includes(search.toLowerCase()) ||
-        account.name.toLowerCase().includes(search.toLowerCase());
+        accountId.includes(searchTerm) || accountName.includes(searchTerm);
 
       const matchesRisk =
         riskFilter === "All" || account.risk_category === riskFilter;
 
       const matchesPage =
-        activeNav !== "Suspicious Accounts" || account.risk_score >= 50;
+        activeNav !== "Suspicious Accounts" || Number(account.risk_score) >= 50;
 
       return matchesSearch && matchesRisk && matchesPage;
     });
@@ -1000,10 +1015,14 @@ function NetworkView({
   onOpenAccount: (account: AccountRecord) => void;
 }) {
   const s = graphSummary?.summary;
-  const flaggedAccounts =
-    graphSummary?.top_flagged_accounts?.length
-      ? graphSummary.top_flagged_accounts
-      : accounts.slice(0, 8);
+  const hasFlaggedAccounts = Boolean(graphSummary?.top_flagged_accounts?.length);
+  const flaggedAccountSource = hasFlaggedAccounts
+    ? graphSummary?.top_flagged_accounts
+    : accounts;
+  const validFlaggedAccounts = validAccountList(flaggedAccountSource);
+  const flaggedAccounts = hasFlaggedAccounts
+    ? validFlaggedAccounts
+    : validFlaggedAccounts.slice(0, 8);
 
   return (
     <div>
